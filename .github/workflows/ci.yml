@@ -31,7 +31,7 @@ jobs:
           cache: yarn
 
       - name: Run ${{ matrix.command }}
-        run: yarn && yarn build && yarn ${{ matrix.command }}
+        run: yarn && yarn build && ${{ matrix.command == 'test' && 'NODE_OPTIONS=--no-experimental-strip-types ' || '' }}yarn ${{ matrix.command }}
         env:
           CI: true
 
